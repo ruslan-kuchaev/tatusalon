@@ -1,0 +1,48 @@
+@page
+@model EditWorkModel
+@{
+    ViewData["Title"] = "Изменить работу";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewData["Title"] - SKETCH</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+</head>
+<body style="background: #000;">
+<section class="section">
+    <h2 class="section-title">Изменить работу</h2>
+    
+    <form method="post" enctype="multipart/form-data" class="contact-form">
+        <input type="hidden" name="Id" value="@Model.Work.Id">
+        <div class="form-group">
+            <label>Название</label>
+            <input type="text" name="Title" value="@Model.Work.Title" required>
+        </div>
+        <div class="form-group">
+            <label>Текущее фото</label>
+            <img src="@Model.Work.ImageUrl" alt="@Model.Work.Title" style="max-width: 200px; border-radius: 10px; margin-bottom: 10px;">
+        </div>
+        <div class="form-group">
+            <label>Новое фото (оставьте пустым, чтобы не менять)</label>
+            <input type="file" name="ImageFile" accept="image/*" style="color: #fff;">
+        </div>
+        <div class="form-group">
+            <label>Мастер</label>
+            <select name="ArtistId" required style="width: 100%; padding: 12px; background: #000; border: 1px solid #333; border-radius: 8px; color: #fff; font-size: 1rem;">
+                @foreach(var artist in Model.Artists)
+                {
+                    <option value="@artist.Id" selected="@(artist.Id == Model.Work.ArtistId)">@artist.Name</option>
+                }
+            </select>
+        </div>
+        <button type="submit" class="btn-primary">Сохранить</button>
+        <a href="/Admin" class="btn-edit" style="display: inline-block; margin-left: 10px; text-decoration: none;">Отмена</a>
+    </form>
+</section>
+</body>
+</html>

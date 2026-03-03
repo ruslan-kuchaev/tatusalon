@@ -1,0 +1,143 @@
+@page
+@model AdminIndexModel
+@{
+    ViewData["Title"] = "Админ панель";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewData["Title"] - SKETCH</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+</head>
+<body style="background: #000;">
+<section class="section">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h2 class="section-title" style="margin: 0;">Админ панель</h2>
+        <div>
+            <a href="/" class="btn-edit" style="margin-right: 10px; text-decoration: none;">Главная</a>
+            <a href="/Logout" class="btn-delete" style="text-decoration: none;">Выйти</a>
+        </div>
+    </div>
+    
+    <div class="admin-panel">
+        <h3 style="margin-bottom: 20px;">Мастера</h3>
+        <a href="/Admin/Artists/Create" class="btn-primary" style="display: inline-block; margin-bottom: 20px;">Добавить мастера</a>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Имя</th>
+                    <th>Описание</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach(var artist in Model.Artists)
+                {
+                    <tr>
+                        <td>@artist.Name</td>
+                        <td>@artist.Description</td>
+                        <td>
+                            <a href="/Admin/Artists/Edit?id=@artist.Id" class="btn-edit">Изменить</a>
+                            <form method="post" asp-page-handler="DeleteArtist" asp-route-id="@artist.Id" style="display: inline; margin-left: 10px;">
+                                <button type="submit" class="btn-delete" onclick="return confirm('Удалить?')">Удалить</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="admin-panel">
+        <h3 style="margin-bottom: 20px;">Работы</h3>
+        <a href="/Admin/Works/Create" class="btn-primary" style="display: inline-block; margin-bottom: 20px;">Добавить работу</a>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Название</th>
+                    <th>Мастер</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach(var work in Model.Works)
+                {
+                    <tr>
+                        <td>@work.Title</td>
+                        <td>@work.Artist?.Name</td>
+                        <td>
+                            <a href="/Admin/Works/Edit?id=@work.Id" class="btn-edit">Изменить</a>
+                            <form method="post" asp-page-handler="DeleteWork" asp-route-id="@work.Id" style="display: inline; margin-left: 10px;">
+                                <button type="submit" class="btn-delete" onclick="return confirm('Удалить?')">Удалить</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="admin-panel">
+        <h3 style="margin-bottom: 20px;">Заявки</h3>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Пользователь</th>
+                    <th>Имя</th>
+                    <th>Телефон</th>
+                    <th>Email</th>
+                    <th>Сообщение</th>
+                    <th>Дата</th>
+                    <th>Статус</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach(var booking in Model.Bookings)
+                {
+                    <tr>
+                        <td>@booking.User?.Username</td>
+                        <td>@booking.Name</td>
+                        <td>@booking.Phone</td>
+                        <td>@booking.Email</td>
+                        <td>@booking.Message</td>
+                        <td>@booking.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>
+                            @if (booking.IsApproved)
+                            {
+                                <span style="color: #4ade80;">✓ Подтверждено</span>
+                                @if (booking.AppointmentDate != null)
+                                {
+                                    <br/>
+                                    <small>@booking.AppointmentDate.Value.ToString("dd.MM.yyyy HH:mm")</small>
+                                }
+                            }
+                            else
+                            {
+                                <span style="color: #fbbf24;">⏳ Ожидает</span>
+                            }
+                        </td>
+                        <td>
+                            @if (!booking.IsApproved)
+                            {
+                                <form method="post" asp-page-handler="ApproveBooking" asp-route-id="@booking.Id" style="display: inline;">
+                                    <input type="datetime-local" name="appointmentDate" required style="padding: 5px; margin-right: 5px;">
+                                    <button type="submit" class="btn-edit">Подтвердить</button>
+                                </form>
+                            }
+                            <form method="post" asp-page-handler="DeleteBooking" asp-route-id="@booking.Id" style="display: inline; margin-left: 10px;">
+                                <button type="submit" class="btn-delete" onclick="return confirm('Удалить?')">Удалить</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>

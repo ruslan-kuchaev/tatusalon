@@ -1,0 +1,10 @@
+bin/
+obj/
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+tatusalon.db
+*.db
+*.db-shm
+*.db-wal
+wwwroot/uploads/

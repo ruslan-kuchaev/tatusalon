@@ -1,0 +1,21 @@
+@page
+@model ArtistsModel
+@{
+    ViewData["Title"] = "Мастера";
+}
+
+<section class="section">
+    <h2 class="section-title">Наши мастера</h2>
+    <div class="artists">
+        @foreach(var artist in Model.Artists)
+        {
+            <div class="artist-card">
+                <img src="@artist.ImageUrl" alt="@artist.Name">
+                <div class="artist-info">
+                    <h3>@artist.Name</h3>
+                    <p>@artist.Description</p>
+                </div>
+            </div>
+        }
+    </div>
+</section>

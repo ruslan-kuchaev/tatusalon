@@ -1,0 +1,33 @@
+@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Вход";
+}
+
+<section class="auth-section">
+    <div class="auth-container">
+        <h2>ВХОД</h2>
+        <form method="post" class="auth-form">
+            <div class="form-group">
+                <label>Login</label>
+                <input type="text" name="Username" placeholder="Введите ваш логин" required>
+            </div>
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" name="Password" placeholder="••••••••" required>
+            </div>
+            <div class="form-checkbox">
+                <input type="checkbox" id="remember" name="Remember">
+                <label for="remember">Запомнить меня</label>
+            </div>
+            <button type="submit" class="auth-submit">ВОЙТИ</button>
+            <div class="auth-divider">
+                <span>Хотите быть с нами?</span>
+            </div>
+            <a href="/Register" class="auth-google">
+                <i class="fab fa-google"></i>
+                Продолжить с Google
+            </a>
+        </form>
+    </div>
+</section>

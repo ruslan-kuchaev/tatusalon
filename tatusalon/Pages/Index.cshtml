@@ -1,0 +1,192 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Главная";
+}
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-box">
+            <h2>Тату салон "SKETCH"</h2>
+            <a href="#contact" class="hero-link">
+                Бесплатная консультация →
+            </a>
+        </div>
+    </div>
+    <div class="hero-image">
+        <img src="/img/img_hed.png" alt="Tattoo Art">
+    </div>
+</section>
+
+<section class="about-section">
+    <div class="about-content">
+        <h2>Немного о нас</h2>
+        <p>
+            Тату салон "SKETCH" предлагает профессиональные услуги по созданию уникальных татуировок. 
+            Наши мастера разрабатывают индивидуальные дизайны и работают в любых стилях. 
+            Мы гарантируем безопасность и стерильность процесса. 
+            Записывайтесь на консультацию и начните свой путь к идеальной татуировке прямо сейчас!
+        </p>
+        <a href="#contact" class="about-link">Бесплатная консультация →</a>
+    </div>
+</section>
+
+<section class="works-section">
+    <div class="works-header">
+        <h2>Примеры работ</h2>
+        <p>Ознакомьтесь с примерами работ не выходя из дома</p>
+    </div>
+    
+    <div class="carousel-container">
+        <div class="carousel-track">
+            @for(int i = 0; i < 10; i++)
+            {
+                <div class="carousel-item">
+                    <img src="/img/placeholder.svg" alt="Работа @(i + 1)">
+                </div>
+            }
+        </div>
+    </div>
+    
+    <div class="works-footer">
+        <a href="#contact" class="about-link">Бесплатная консультация →</a>
+    </div>
+</section>
+
+<section class="masters-section" id="masters">
+    <div class="masters-header">
+        <h2>Наши мастера</h2>
+        <p>Свяжитесь с интересующим вас мастером для надежной аналитики по вашему вопросу</p>
+    </div>
+    
+    <div class="masters-grid">
+        @foreach(var artist in Model.Artists)
+        {
+            <div class="master-card">
+                <div class="master-image">
+                    <img src="@artist.ImageUrl" alt="@artist.Name">
+                </div>
+                <h3>@artist.Name</h3>
+                <button class="master-btn" onclick="openModal(@artist.Id)">Ознакомиться</button>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="contact-section">
+    <div class="contact-container">
+        <div class="contact-left">
+            <img src="/img/placeholder.svg" alt="Tattoo Designs">
+        </div>
+        <div class="contact-right">
+            <h2>SKETCH</h2>
+            <div class="contact-info">
+                <p class="contact-label">Контактный телефон:</p>
+                <a href="tel:+79999000000" class="contact-phone">+7(999)-00-00</a>
+            </div>
+            <div class="contact-info">
+                <p class="contact-label">Адреса наших студий:</p>
+                <div class="contact-map">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2245.6418819665!2d37.6173!3d55.7558!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTXCsDQ1JzIwLjkiTiAzN8KwMzcnMDIuMyJF!5e0!3m2!1sru!2sru!4v1234567890"
+                        width="100%" 
+                        height="300" 
+                        style="border:0; border-radius: 15px;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="form-section" id="contact">
+    <div class="form-container">
+        <div class="form-left">
+            <h2>Связаться с нами</h2>
+            @if (TempData["Error"] != null)
+            {
+                <div style="background: #ff4444; color: #fff; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                    @TempData["Error"]
+                </div>
+            }
+            @if (!Model.IsLoggedIn)
+            {
+                <div style="background: #a855f7; color: #fff; padding: 20px; border-radius: 10px; margin-bottom: 20px; text-align: center;">
+                    <p style="margin-bottom: 15px;">Войдите в свой профиль, чтобы оставить заявку</p>
+                    <a href="/Login" style="background: #fff; color: #a855f7; padding: 10px 30px; border-radius: 50px; text-decoration: none; display: inline-block;">Войти</a>
+                </div>
+            }
+        </div>
+        <div class="form-right">
+            <img src="/img/placeholder.svg" alt="Tattoo Artist">
+        </div>
+    </div>
+</section>
+
+<div id="masterModal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <div class="modal-body">
+            <div class="modal-left">
+                <img id="modalImage" src="" alt="">
+                <h2 id="modalName"></h2>
+                <button class="btn-primary" onclick="closeModal()">Бесплатная консультация</button>
+            </div>
+            <div class="modal-right">
+                <h3>Профессиональные татуировки с индивидуальным подходом! 🎨</h3>
+                <div id="modalDescription"></div>
+                <div class="modal-info">
+                    <div class="modal-info-item">
+                        <strong>Опыт работы</strong>
+                        <p id="modalExperience"></p>
+                    </div>
+                    <div class="modal-info-item">
+                        <strong>Любимый стиль</strong>
+                        <p id="modalStyle"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    const artists = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Artists.Select(a => new {
+        id = a.Id,
+        name = a.Name,
+        description = a.Description,
+        imageUrl = a.ImageUrl,
+        experience = a.Experience,
+        favoriteStyle = a.FavoriteStyle
+    })));
+    
+    function openModal(id) {
+        const artist = artists.find(a => a.id === id);
+        if (!artist) return;
+        
+        document.getElementById('modalImage').src = artist.imageUrl;
+        document.getElementById('modalName').textContent = artist.name;
+        document.getElementById('modalDescription').innerHTML = artist.description.split('.').map(s => s.trim()).filter(s => s).map(s => `<li>${s}.</li>`).join('');
+        document.getElementById('modalExperience').textContent = artist.experience;
+        document.getElementById('modalStyle').textContent = artist.favoriteStyle;
+        
+        document.getElementById('masterModal').style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function closeModal() {
+        document.getElementById('masterModal').style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+    
+    window.onclick = function(event) {
+        const modal = document.getElementById('masterModal');
+        if (event.target === modal) {
+            closeModal();
+        }
+    }
+</script>
+}

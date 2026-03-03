@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewData["Title"] - SKETCH</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+</head>
+<body>
+<nav class="navbar">
+    <a class="navbar-brand" href="/">SKETCH</a>
+    <div class="navbar-menu">
+        <a class="nav-link" href="/">Главная</a>
+        <a class="nav-link" href="#masters">Услуги</a>
+        <a class="nav-link" href="#contact">Контакты</a>
+    </div>
+    <div class="navbar-right">
+        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+        <a href="/Login" class="btn-login">Вход</a>
+        <a href="/Register" class="btn-register">Регистрация</a>
+    </div>
+</nav>
+
+<main>
+    @RenderBody()
+</main>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-item">
+            <span>Instagram</span>
+            <a href="#" class="footer-icon"><i class="fab fa-instagram"></i></a>
+        </div>
+        <div class="footer-item">
+            <span>Facebook</span>
+            <a href="#" class="footer-icon"><i class="fab fa-facebook"></i></a>
+        </div>
+        <div class="footer-item">
+            <span>Email</span>
+            <a href="mailto:info@sketch.com" class="footer-icon"><i class="fas fa-envelope"></i></a>
+        </div>
+    </div>
+</footer>
+
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
